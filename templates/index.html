@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Generación de Evidencias</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+        }
+        .upload-section {
+            margin: 20px 0;
+            padding: 20px;
+            border: 2px dashed #3498db;
+            border-radius: 5px;
+            background-color: #ecf0f1;
+        }
+        .file-input {
+            margin: 10px 0;
+            padding: 10px;
+            width: 95%;
+        }
+        .btn {
+            background-color: #3498db;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            width: 100%;
+        }
+        .btn:hover {
+            background-color: #2980b9;
+        }
+        .instructions {
+            background-color: #fff3cd;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        .success-message {
+            background-color: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>🚀 Sistema de Generación de Evidencias</h1>
+
+    <div class="instructions">
+        <h3>📋 Instrucciones:</h3>
+        <ol>
+            <li>Sube tu archivo Excel (Test Suite)</li>
+            <li>Sube tu plantilla Word (Evidencias)</li>
+            <li>Haz clic en "Generar Evidencias"</li>
+            <li>Descarga el Word con la información combinada</li>
+        </ol>
+    </div>
+
+    <form action="/process" method="post" enctype="multipart/form-data">
+        <div class="upload-section">
+            <h3>1. 📊 Subir Test Suite (Excel):</h3>
+            <input type="file" name="excel_file" accept=".xlsx,.xls" class="file-input" required>
+            <small>Acepta: .xlsx, .xls</small>
+        </div>
+
+        <div class="upload-section">
+            <h3>2. 📄 Subir Plantilla Word:</h3>
+            <input type="file" name="word_file" accept=".docx" class="file-input" required>
+            <small>Acepta: .docx</small>
+        </div>
+
+        <button type="submit" class="btn">🔄 Generar Evidencias</button>
+    </form>
+</div>
+</body>
+</html>
