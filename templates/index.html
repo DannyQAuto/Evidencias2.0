@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Generación de Evidencias</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #FF5F0B;
+            --primary-dark: #e65508;
+            --primary-light: #ff7a33;
+            --secondary: #2c3e50;
+            --secondary-light: #34495e;
+            --accent: #ff8c42;
+            --light: #f8f9fa;
+            --dark: #2c3e50;
+            --gray: #6c757d;
+            --gray-light: #e9ecef;
+            --success: #28a745;
+            --shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            --radius: 8px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+            min-height: 100vh;
+            padding: 20px;
+            color: var(--secondary);
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 30px 25px;
+            text-align: center;
+            position: relative;
+        }
+
+        .header h1 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 1rem;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        .header-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+
+        .content {
+            padding: 25px;
+        }
+
+        .card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--primary);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            transition: var(--transition);
+            border: 1px solid var(--gray-light);
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255, 95, 11, 0.15);
+        }
+
+        .card-warning {
+            border-left-color: var(--accent);
+            background: #fffaf5;
+        }
+
+        .card h3 {
+            color: var(--secondary);
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+        }
+
+        .card h3 i {
+            color: var(--primary);
+        }
+
+        .instructions ol {
+            padding-left: 20px;
+        }
+
+        .instructions li {
+            margin-bottom: 10px;
+            padding: 10px 12px;
+            background: var(--light);
+            border-radius: 6px;
+            border-left: 3px solid var(--primary);
+            transition: var(--transition);
+            font-size: 0.95rem;
+        }
+
+        .instructions li:hover {
+            background: white;
+            box-shadow: 0 2px 6px rgba(255, 95, 11, 0.1);
+        }
+
+        .instructions li strong {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .upload-area {
+            border: 2px dashed var(--primary);
+            border-radius: var(--radius);
+            padding: 25px 20px;
+            text-align: center;
+            background: var(--light);
+            transition: var(--transition);
+            cursor: pointer;
+            margin-bottom: 15px;
+        }
+
+        .upload-area:hover {
+            border-color: var(--primary-dark);
+            background: white;
+        }
+
+        .upload-area i {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .upload-area h4 {
+            color: var(--secondary);
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .upload-area p {
+            color: var(--gray);
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        .file-info {
+            margin-top: 10px;
+            padding: 12px;
+            background: white;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            color: var(--dark);
+            border: 1px solid var(--gray-light);
+        }
+
+        .file-name {
+            font-weight: 600;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            border: none;
+            padding: 14px 25px;
+            border-radius: var(--radius);
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 2px 8px rgba(255, 95, 11, 0.3);
+            margin-bottom: 12px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255, 95, 11, 0.4);
+            background: linear-gradient(135deg, var(--primary-light), var(--primary));
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, var(--success), #1e7e34);
+            box-shadow: 0 2px 8px rgba(40, 167, 69, 0.3);
+        }
+
+        .btn-success:hover {
+            box-shadow: 0 4px 12px rgba(40, 167, 69, 0.4);
+        }
+
+        .btn:disabled {
+            background: var(--gray);
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .btn-hidden {
+            display: none !important;
+        }
+
+        .section-hidden {
+            display: none !important;
+        }
+
+        .progress-container {
+            background: white;
+            border-radius: var(--radius);
+            padding: 25px;
+            box-shadow: var(--shadow);
+            margin-bottom: 20px;
+            text-align: center;
+            border: 1px solid var(--gray-light);
+        }
+
+        .progress-header {
+            margin-bottom: 20px;
+        }
+
+        .progress-title {
+            font-size: 1.3rem;
+            color: var(--secondary);
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .progress-status {
+            font-size: 1rem;
+            color: var(--primary);
+            font-weight: 500;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 12px;
+            background: var(--gray-light);
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            width: 0%;
+            transition: width 0.4s ease;
+            border-radius: 8px;
+        }
+
+        .progress-percentage {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 10px;
+            min-height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .loading-spinner {
+            text-align: center;
+            padding: 30px;
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid var(--gray-light);
+            border-top: 3px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 15px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .success-checkmark {
+            text-align: center;
+            padding: 20px;
+            display: none;
+        }
+
+        .success-checkmark i {
+            font-size: 3rem;
+            color: var(--success);
+            margin-bottom: 10px;
+        }
+
+        .success-checkmark div {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--success);
+        }
+
+        .error-message {
+            background: #ffe6e6;
+            color: #dc3545;
+            padding: 15px;
+            border-radius: var(--radius);
+            border-left: 4px solid #dc3545;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .brand-footer {
+            text-align: center;
+            padding: 20px;
+            background: var(--light);
+            border-top: 1px solid var(--gray-light);
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.5rem;
+            }
+
+            .content {
+                padding: 20px 15px;
+            }
+
+            .progress-percentage {
+                font-size: 1.8rem;
+            }
+
+            .btn {
+                padding: 12px 20px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!-- Header -->
+    <div class="header">
+        <div class="header-icon">
+            <i class="fas fa-file-contract"></i>
+        </div>
+        <h1>Sistema de Generación de Evidencias</h1>
+        <p>El INTERNET DE LOS WINNERS</p>
+    </div>
+
+    <!-- Contenido Principal -->
+    <div class="content">
+        <!-- Instrucciones -->
+        <div class="card card-warning" id="instructions">
+            <h3><i class="fas fa-list-ol"></i> Guía Rápida</h3>
+            <div class="instructions">
+                <ol>
+                    <li><strong>Sube tu archivo Excel</strong> - El Test Suite con los casos de prueba</li>
+                    <li><strong>Sube tu plantilla Word</strong> - Documento base para las evidencias</li>
+                    <li><strong>Genera las evidencias</strong> - Combina automáticamente la información</li>
+                    <li><strong>Descarga el resultado</strong> - Documento Word listo para usar</li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- Mensaje de error -->
+        <div class="error-message" id="errorMessage"></div>
+
+        <!-- Progreso -->
+        <div class="progress-container" id="progressContainer">
+            <div class="progress-header">
+                <div class="progress-title">
+                    <i class="fas fa-tasks"></i> Procesando Archivos
+                </div>
+                <div class="progress-status" id="statusMessage">Iniciando proceso...</div>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="progress-percentage" id="progressText">0%</div>
+            <div class="success-checkmark" id="successCheckmark">
+                <i class="fas fa-check-circle"></i>
+                <div>¡Proceso completado exitosamente!</div>
+            </div>
+        </div>
+
+        <!-- Formulario -->
+        <form action="/process" method="post" enctype="multipart/form-data" id="uploadForm">
+            <!-- Sección Excel -->
+            <div class="card" id="excelSection">
+                <h3><i class="fas fa-file-excel"></i> Test Suite (Excel)</h3>
+                <div class="upload-area" onclick="document.getElementById('excelFile').click()">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <h4>Haz clic para subir tu archivo Excel</h4>
+                    <p>Formatos aceptados: .xlsx, .xls</p>
+                    <div class="file-info" id="excelFileInfo">
+                        <span class="file-name"><i class="fas fa-file"></i> Ningún archivo seleccionado</span>
+                    </div>
+                </div>
+                <input type="file" name="excel_file" id="excelFile" class="file-input" accept=".xlsx,.xls" required>
+            </div>
+
+            <!-- Sección Word -->
+            <div class="card" id="wordSection">
+                <h3><i class="fas fa-file-word"></i> Plantilla Word</h3>
+                <div class="upload-area" onclick="document.getElementById('wordFile').click()">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <h4>Haz clic para subir tu plantilla Word</h4>
+                    <p>Formato aceptado: .docx</p>
+                    <div class="file-info" id="wordFileInfo">
+                        <span class="file-name"><i class="fas fa-file"></i> Ningún archivo seleccionado</span>
+                    </div>
+                </div>
+                <input type="file" name="word_file" id="wordFile" class="file-input" accept=".docx" required>
+            </div>
+
+            <!-- Botones -->
+            <button type="submit" class="btn" id="generateBtn">
+                <i class="fas fa-bolt"></i>
+                <span>Generar Evidencias</span>
+            </button>
+
+            <button type="button" class="btn btn-success" id="restartBtn">
+                <i class="fas fa-sync-alt"></i>
+                <span>Generar Nuevas Evidencias</span>
+            </button>
+        </form>
+
+        <!-- Spinner de carga -->
+        <div class="loading-spinner" id="loadingSpinner">
+            <div class="spinner"></div>
+            <p>Procesando tus archivos, por favor espere...</p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="brand-footer">
+        <p>Sistema desarrollado para el Team Qa</p>
+    </div>
+</div>
+
+<script>
+    // Manejar la selección de archivos
+    document.getElementById('excelFile').addEventListener('change', function(e) {
+        const fileInfo = document.getElementById('excelFileInfo');
+        if (this.files.length > 0) {
+            fileInfo.innerHTML = `<span class="file-name"><i class="fas fa-file-excel"></i> ${this.files[0].name}</span>`;
+        } else {
+            fileInfo.innerHTML = '<span class="file-name"><i class="fas fa-file"></i> Ningún archivo seleccionado</span>';
+        }
+    });
+
+    document.getElementById('wordFile').addEventListener('change', function(e) {
+        const fileInfo = document.getElementById('wordFileInfo');
+        if (this.files.length > 0) {
+            fileInfo.innerHTML = `<span class="file-name"><i class="fas fa-file-word"></i> ${this.files[0].name}</span>`;
+        } else {
+            fileInfo.innerHTML = '<span class="file-name"><i class="fas fa-file"></i> Ningún archivo seleccionado</span>';
+        }
+    });
+
+    // Manejar el envío del formulario
+    document.getElementById('uploadForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        const generateBtn = document.getElementById('generateBtn');
+        const restartBtn = document.getElementById('restartBtn');
+        const loadingSpinner = document.getElementById('loadingSpinner');
+        const progressContainer = document.getElementById('progressContainer');
+        const progressFill = document.getElementById('progressFill');
+        const progressText = document.getElementById('progressText');
+        const statusMessage = document.getElementById('statusMessage');
+        const successCheckmark = document.getElementById('successCheckmark');
+        const errorMessage = document.getElementById('errorMessage');
+        const instructions = document.getElementById('instructions');
+        const excelSection = document.getElementById('excelSection');
+        const wordSection = document.getElementById('wordSection');
+
+        // Ocultar elementos de la UI
+        errorMessage.style.display = 'none';
+        generateBtn.classList.add('btn-hidden');
+        restartBtn.classList.add('btn-hidden');
+        instructions.classList.add('section-hidden');
+        excelSection.classList.add('section-hidden');
+        wordSection.classList.add('section-hidden');
+
+        // Mostrar elementos de proceso
+        loadingSpinner.style.display = 'block';
+        progressContainer.style.display = 'block';
+        successCheckmark.style.display = 'none';
+
+        // Variables para controlar el progreso
+        let progress = 0;
+        let currentPhase = 1;
+        let isComplete = false;
+        let progressInterval;
+        let serverResponded = false;
+        let downloadBlob = null;
+        let actualFilename = 'evidencias_generadas.docx';
+
+        // Función para actualizar el progreso
+        function updateProgress() {
+            if (isComplete) return;
+
+            if (currentPhase === 1) {
+                if (progress < 85) {
+                    progress += 1;
+
+                    if (progress < 20) {
+                        statusMessage.textContent = 'Subiendo archivos...';
+                    } else if (progress < 40) {
+                        statusMessage.textContent = 'Leyendo Excel...';
+                    } else if (progress < 60) {
+                        statusMessage.textContent = 'Procesando datos...';
+                    } else if (progress < 80) {
+                        statusMessage.textContent = 'Generando documento...';
+                    } else {
+                        statusMessage.textContent = 'Aplicando formato...';
+                    }
+                } else {
+                    currentPhase = 2;
+                    statusMessage.textContent = 'Preparando descarga...';
+                }
+            } else if (currentPhase === 2) {
+                if (progress < 99) {
+                    progress += 1;
+
+                    if (progress < 90) {
+                        statusMessage.textContent = 'Preparando descarga...';
+                    } else if (progress < 95) {
+                        statusMessage.textContent = 'Generando archivo...';
+                    } else {
+                        statusMessage.textContent = 'Finalizando...';
+                    }
+                } else {
+                    if (serverResponded && downloadBlob) {
+                        startDownload();
+                    } else {
+                        statusMessage.textContent = 'Esperando respuesta...';
+                    }
+                }
+            }
+
+            progressFill.style.width = progress + '%';
+            progressText.textContent = Math.round(progress) + '%';
+        }
+
+        // Iniciar progreso
+        progressInterval = setInterval(updateProgress, 150);
+
+        // Enviar datos al servidor
+        const formData = new FormData(this);
+
+        fetch('/process', {
+            method: 'POST',
+            body: formData
+        })
+            .then(response => {
+            if (!response.ok) {
+                return response.text().then(text => {
+                    throw new Error(text || 'Error en el servidor');
+                });
+            }
+
+            // Obtener nombre del archivo
+            const contentDisposition = response.headers.get('Content-Disposition');
+            if (contentDisposition) {
+                const filenameMatch = contentDisposition.match(/filename[^;=\n]*=((['"]).*?\2|[^;\n]*)/);
+                if (filenameMatch && filenameMatch[1]) {
+                    actualFilename = filenameMatch[1].replace(/['"]/g, '');
+                }
+            }
+
+            serverResponded = true;
+            return response.blob();
+        })
+            .then(blob => {
+            downloadBlob = blob;
+            if (progress >= 99) {
+                startDownload();
+            }
+        })
+            .catch(error => {
+            console.error('Error:', error);
+            showError('Error al procesar los archivos: ' + error.message);
+            resetUI();
+        });
+
+        // Función para iniciar descarga
+        function startDownload() {
+            if (!downloadBlob) return;
+
+            const url = window.URL.createObjectURL(downloadBlob);
+            const a = document.createElement('a');
+            a.style.display = 'none';
+            a.href = url;
+            a.download = actualFilename;
+
+            document.body.appendChild(a);
+            a.click();
+
+            window.URL.revokeObjectURL(url);
+            document.body.removeChild(a);
+
+            completeProgress();
+        }
+
+        // Función para completar progreso
+        function completeProgress() {
+            isComplete = true;
+            clearInterval(progressInterval);
+
+            progress = 100;
+            progressFill.style.width = '100%';
+            progressText.textContent = '100%';
+            statusMessage.textContent = '¡Completado!';
+
+            // Ocultar el porcentaje y mostrar el mensaje de éxito
+            setTimeout(() => {
+                progressText.style.display = 'none';
+                successCheckmark.style.display = 'block';
+                loadingSpinner.style.display = 'none';
+            }, 500);
+
+            setTimeout(() => {
+                restartBtn.classList.remove('btn-hidden');
+            }, 1000);
+        }
+
+        // Función para mostrar errores
+        function showError(message) {
+            errorMessage.textContent = message;
+            errorMessage.style.display = 'block';
+            clearInterval(progressInterval);
+            resetUI();
+        }
+
+        // Función para resetear UI
+        function resetUI() {
+            generateBtn.classList.remove('btn-hidden');
+            restartBtn.classList.add('btn-hidden');
+            instructions.classList.remove('section-hidden');
+            excelSection.classList.remove('section-hidden');
+            wordSection.classList.remove('section-hidden');
+            loadingSpinner.style.display = 'none';
+            progressContainer.style.display = 'none';
+            progressFill.style.width = '0%';
+            progressText.textContent = '0%';
+            progressText.style.display = 'block';
+            successCheckmark.style.display = 'none';
+            errorMessage.style.display = 'none';
+            currentPhase = 1;
+            isComplete = false;
+            progress = 0;
+            serverResponded = false;
+            downloadBlob = null;
+            actualFilename = 'evidencias_generadas.docx';
+            clearInterval(progressInterval);
+        }
+
+        // Event listener para botón de reinicio
+        restartBtn.addEventListener('click', function() {
+            resetUI();
+            document.getElementById('uploadForm').reset();
+            document.getElementById('excelFileInfo').innerHTML = '<span class="file-name"><i class="fas fa-file"></i> Ningún archivo seleccionado</span>';
+            document.getElementById('wordFileInfo').innerHTML = '<span class="file-name"><i class="fas fa-file"></i> Ningún archivo seleccionado</span>';
+        });
+    });
+
+    // Inicializar
+    window.addEventListener('load', function() {
+        document.getElementById('loadingSpinner').style.display = 'none';
+        document.getElementById('progressContainer').style.display = 'none';
+        document.getElementById('restartBtn').classList.add('btn-hidden');
+    });
+</script>
+</body>
+</html>
